@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER | Premium Static Digital Agency</title>
+    <meta name="description" content="High-end static websites for brands that demand perfection. Speed, security, and timeless design.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #050505;
+            --bg-secondary: #0a0a0a;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent-glow: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(20, 20, 20, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-blur: 20px;
+            --primary-font: 'Inter', sans-serif;
+            --serif-font: 'Playfair Display', serif;
+            --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--primary-font);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 400;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .serif {
+            font-family: var(--serif-font);
+            font-style: italic;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s var(--transition-smooth), transform 1s var(--transition-smooth);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- BACKGROUND FX --- */
+        .ambient-glow {
+            position: fixed;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 80vw;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: background 0.3s ease, padding 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            mix-blend-mode: difference;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- HERO --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 2rem;
+        }
+
+        .stat-item h4 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            color: #fff;
+            margin: 0;
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: left;
+        }
+
+        .section-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            max-width: 600px;
+        }
+
+        /* --- IMPORTANCE (GLASS CARDS) --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 12px;
+            transition: transform 0.4s var(--transition-smooth), border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .icon-box {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .glass-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .glass-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* --- PORTFOLIO (MACOS STYLE) --- */
+        #work {
+            background: linear-gradient(180deg, var(--bg-color) 0%, var(--bg-secondary) 50%, var(--bg-color) 100%);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .mac-window {
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: transform 0.6s var(--transition-smooth), box-shadow 0.6s var(--transition-smooth);
+            transform-style: preserve-3d;
+        }
+
+        .portfolio-item:hover .mac-window {
+            transform: scale(1.02);
+            box-shadow: 0 50px 100px rgba(0,0,0,0.6);
+        }
+
+        .window-header {
+            background: #2a2a2a;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .traffic-lights {
+            display: flex;
+            gap: 8px;
+        }
+
+        .light {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .light.red { background-color: #ff5f56; }
+        .light.yellow { background-color: #ffbd2e; }
+        .light.green { background-color: #27c93f; }
+
+        .address-bar {
+            background: rgba(0,0,0,0.2);
+            height: 6px;
+            border-radius: 3px;
+            width: 30%;
+            margin: 0 auto;
+        }
+
+        .project-preview {
+            width: 100%;
+            height: 500px; /* Fixed height for consistency */
+            object-fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            display: block;
+            background: #111; /* Fallback */
+            position: relative;
+        }
+        
+        /* Using gradients to simulate high-end UI mockups without external images */
+        .preview-1 {
+            background: radial-gradient(circle at top right, #333, #000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .preview-content {
+             width: 80%;
+             height: 80%;
+             border: 1px solid rgba(255,255,255,0.1);
+             display: flex;
+             flex-direction: column;
+             justify-content: center;
+             align-items: center;
+        }
+        .wireframe-title { font-family: var(--serif-font); font-size: 3rem; color: #333; }
+        
+        .portfolio-item:hover .project-preview {
+            opacity: 1;
+            transform: scale(1.01);
+        }
+
+        .project-info {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 2rem;
+        }
+
+        .project-meta h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-meta p {
+            color: var(--text-muted);
+            font-family: var(--serif-font);
+            font-style: italic;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: 1px solid var(--glass-border);
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            color: var(--text-muted);
+        }
+
+        /* --- CONTACT --- */
+        #contact {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-link:hover {
+            opacity: 0.7;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            padding: 1.25rem;
+            color: #fff;
+            font-family: var(--primary-font);
+            font-size: 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        label {
+            position: absolute;
+            left: 1.25rem;
+            top: 1.25rem;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        input:focus + label,
+        input:not(:placeholder-shown) + label,
+        textarea:focus + label,
+        textarea:not(:placeholder-shown) + label {
+            top: -0.6rem;
+            left: 0.5rem;
+            font-size: 0.75rem;
+            background: var(--bg-color);
+            padding: 0 0.5rem;
+            color: #fff;
+        }
+
+        .submit-btn {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #e4e4e7;
+            transform: translateY(-2px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .contact-layout, .hero-content h1 {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none; /* Simple mobile hide for this demo */
+            }
+            section {
+                padding: 4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Glow Background -->
+    <div class="ambient-glow"></div>
+
+    <!-- Navigation -->
+    <header id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Aether</a>
+            <nav class="nav-links">
+                <a href="#why">Philosophy</a>
+                <a href="#work">Selected Work</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#contact" class="btn-primary">Start Project</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content fade-in-up">
+            <span class="section-subtitle">Est. 2024 &mdash; Digital Atelier</span>
+            <h1>Perfection is <span class="serif text-gradient">Static.</span></h1>
+            <p>We craft high-performance digital experiences that combine museum-grade aesthetics with unbreakable security.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4>Speed</h4>
+                    <p>0.05s Load</p>
+                </div>
+                <div class="stat-item">
+                    <h4>Security</h4>
+                    <p>Impenetrable</p>
+                </div>
+                <div class="stat-item">
+                    <h4>Uptime</h4>
+                    <p>100%</p>
+                </div>
+                <div class="stat-item">
+                    <h4>Design</h4>
+                    <p>Timeless</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Static / Brand Presence -->
+    <section id="why">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <span class="section-subtitle">The Digital Foundation</span>
+                <h2 class="section-title">In a noisy world, <span class="serif">silence</span> speaks volumes.</h2>
+            </div>
+
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="glass-card fade-in-up">
+                    <div class="icon-box"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Immediate Authority</h3>
+                    <p>A website is no longer just information; it is your digital handshake. We ensure yours feels firm, confident, and distinctly premium.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Unmatched Velocity</h3>
+                    <p>Static architecture removes database latency. Your brand is delivered instantly, respecting your client's time and attention.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Absolute Reliability</h3>
+                    <p>With no moving parts to break or databases to hack, your digital presence remains pristine and available, indefinitely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selected Work (MacOS Windows) -->
+    <section id="work">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <span class="section-subtitle">Selected Works</span>
+                <h2 class="section-title">Engineered <span class="serif">Elegance</span></h2>
+            </div>
+
+            <div class="portfolio-grid">
+                
+                <!-- Project 1 -->
+                <div class="portfolio-item fade-in-up">
+                    <div class="mac-window">
+                        <div class="window-header">
+                            <div class="traffic-lights">
+                                <div class="light red"></div>
+                                <div class="light yellow"></div>
+                                <div class="light green"></div>
+                            </div>
+                            <div class="address-bar"></div>
+                        </div>
+                        <!-- CSS Generated Abstract Preview -->
+                        <div class="project-preview preview-1">
+                            <div class="preview-content" style="background: #e5e5e5; position: relative; overflow: hidden;">
+                                <div style="position: absolute; top: 20%; left: 10%; font-family: 'Playfair Display'; font-size: 3rem; color: #111;">VANTAGE <br> ARCHITECTS</div>
+                                <div style="position: absolute; bottom: 0; right: 0; width: 60%; height: 60%; background: #222;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta">
+                            <h3>Vantage Architects</h3>
+                            <p>Global Architecture Firm</p>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">Static</span>
+                            <span class="tag">Minimal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item fade-in-up">
+                    <div class="mac-window">
+                        <div class="window-header">
+                            <div class="traffic-lights">
+                                <div class="light red"></div>
+                                <div class="light yellow"></div>
+                                <div class="light green"></div>
+                            </div>
+                            <div class="address-bar"></div>
+                        </div>
+                        <div class="project-preview preview-1">
+                             <div class="preview-content" style="background: #0f172a; position: relative; overflow: hidden;">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(45deg, #3b82f6, #8b5cf6); filter: blur(20px);"></div>
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Inter'; font-weight: 600; font-size: 2rem; color: #fff; letter-spacing: 0.2em;">NOVA FINANCE</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta">
+                            <h3>Nova Finance</h3>
+                            <p>Venture Capital Fund</p>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">Fintech</span>
+                            <span class="tag">Secure</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Project 3 -->
+                 <div class="portfolio-item fade-in-up">
+                    <div class="mac-window">
+                        <div class="window-header">
+                            <div class="traffic-lights">
+                                <div class="light red"></div>
+                                <div class="light yellow"></div>
+                                <div class="light green"></div>
+                            </div>
+                            <div class="address-bar"></div>
+                        </div>
+                        <div class="project-preview preview-1">
+                             <div class="preview-content" style="background: #fdfbf7; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                <div style="font-family: 'Playfair Display'; font-style: italic; font-size: 4rem; color: #1a1a1a;">Lumina Gallery</div>
+                                <div style="position: absolute; top: 10px; right: 10px; width: 10px; height: 10px; background: #d00; border-radius: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta">
+                            <h3>Lumina Art</h3>
+                            <p>Contemporary Art Gallery</p>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">Culture</span>
+                            <span class="tag">Editorial</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info fade-in-up">
+                    <span class="section-subtitle">Get in Touch</span>
+                    <h2 class="section-title">Elevate your <br> <span class="serif">Presence.</span></h2>
+                    <p style="margin-top: 2rem;">We work with a select number of clients each quarter to ensure absolute focus and quality.</p>
+                    
+                    <div class="contact-details">
+                        <a href="mailto:hello@aether.agency" class="contact-link">
+                            <i class="fa-regular fa-envelope"></i> hello@aether.agency
+                        </a>
+                        <a href="#" class="contact-link">
+                            <i class="fa-brands fa-instagram"></i> @aether_static
+                        </a>
+                        <a href="#" class="contact-link">
+                            <i class="fa-brands fa-linkedin-in"></i> Aether Studio
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form fade-in-up" style="transition-delay: 0.2s;">
+                    <form onsubmit="event.preventDefault(); alert('Thank you. We will contact you shortly.');">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder=" " required>
+                            <label for="name">Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder=" " required>
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder=" " required></textarea>
+                            <label for="message">Project Details</label>
+                        </div>
+                        <button type="submit" class="submit-btn">Request Invitation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">AETHER</div>
+            <p class="copyright">&copy; 2024 Aether Static Agency. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- Intersection Observer for Fade-in ---
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Subtle Tilt Effect for Glass Cards ---
+        document.querySelectorAll('.glass-card, .mac-window').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Very subtle rotation
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -2; // max 2deg rotation
+                const rotateY = ((x - centerX) / centerX) * 2;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+
+    </script>
+</body>
+</html>
